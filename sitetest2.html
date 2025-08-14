@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termotubos - Trabalhe Conosco</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variáveis da Identidade Visual */
+        :root {
+            --bg: #0f172a;
+            --panel: #111827;
+            --muted: #1f2937;
+            --soft: #374151;
+            --accent: #22c55e;
+            --accent-2: #06b6d4;
+            --text: #e5e7eb;
+            --text-dim: #9ca3af;
+            --danger: #ef4444;
+            --warn: #f59e0b;
+            --ok: #10b981;
+            --radius: 12px;
+            --radius-sm: 10px;
+            --shadow: 0 12px 30px rgba(0,0,0,.25);
+        }
+
+        /* Configurações básicas */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(180deg, #0b1225, #0f172a 30%, #0b1225);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 20px auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            flex-grow: 1;
+        }
+
+        /* Header */
+        .header {
+            background-color: var(--panel);
+            padding: 1.5rem 5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+            border-radius: var(--radius);
+        }
+
+        .header .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            color: var(--text);
+        }
+        
+        .header .logo-img {
+            height: 32px;
+            width: auto;
+            margin-right: 0.5rem;
+        }
+
+        .header nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .header nav a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+            transition: color 0.2s;
+        }
+        
+        .header nav a:hover,
+        .header nav a.active {
+            color: var(--text);
+        }
+
+        .header nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--accent);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        .form-card {
+            background-color: var(--panel);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 3rem 4rem;
+            max-width: 600px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, .06);
+        }
+
+        .form-card h1 {
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+        
+        .form-card p.subtitle {
+            font-size: 1em;
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+        }
+
+        /* Formulário */
+        .form-group {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dim);
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="tel"] {
+            width: 100%;
+            padding: 12px;
+            background: #0b1220;
+            color: var(--text);
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: var(--radius-sm);
+        }
+        
+        .form-group input:focus {
+            outline: 1px solid var(--accent);
+            border-color: var(--accent);
+        }
+        
+        .form-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+        
+        .form-row .form-group {
+            flex-grow: 1;
+        }
+        
+        .file-upload-group {
+            text-align: left;
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .file-upload-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dim);
+            margin-bottom: 8px;
+        }
+
+        .upload-button {
+            background: #0b1220;
+            border: 1px dashed rgba(255, 255, 255, .15);
+            color: var(--text-dim);
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: border-color 0.2s, color 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .upload-button:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, var(--accent-2), var(--accent));
+            color: #081018;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.4);
+        }
+        
+        .file-input {
+            display: none;
+        }
+
+        /* Rodapé */
+        .footer {
+            text-align: center;
+            padding: 20px 0;
+            background-color: var(--panel);
+            color: var(--text-dim);
+            border-top: 1px solid rgba(255, 255, 255, .06);
+            border-radius: var(--radius);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <img src="https://i.ibb.co/M5yq5PR8/icone-do-logotipo-branco-transparente-termotubos.png" alt="Logo da Termotubos" class="logo-img">
+            <span>TERMOTUBOS</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="login.html" class="active">Vagas & Candidatos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="form-card">
+            <h1>Faça parte do nosso time!</h1>
+            <p class="subtitle">Cadastre seu currículo no nosso banco de talentos e venha construir o futuro com a gente.</p>
+            
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="fullName">Nome completo:</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Seu nome completo" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" name="email" placeholder="seu.email@exemplo.com" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Telefone:</label>
+                        <input type="tel" id="phone" name="phone" placeholder="(99) 99999-9999" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="position">Vaga de interesse:</label>
+                        <input type="text" id="position" name="position" placeholder="Ex: Desenvolvedor Front-end" required>
+                    </div>
+                </div>
+
+                <div class="file-upload-group">
+                    <label for="resume" class="file-upload-label">Anexar currículo (PDF, DOCX)</label>
+                    <input type="file" id="resume" name="resume" class="file-input" required>
+                    <label for="resume" class="upload-button">Selecionar arquivo</label>
+                </div>
+
+                <button type="submit" class="submit-button">Cadastrar</button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        &copy; 2025 Termotubos. Todos os direitos reservados.
+    </footer>
+
+</body>
+</html>
